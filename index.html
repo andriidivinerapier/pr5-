@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практична робота №5 - MVC та ролі</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Освітня платформа</h1>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#" id="home-link">Головна</a></li>
+                    <li><a href="#" id="courses-link">Курси</a></li>
+                    <li><a href="#" id="profile-link" class="user-only">Мій кабінет</a></li>
+                    <li><a href="#" id="admin-link" class="admin-only">Адмін-панель</a></li>
+                    <li><a href="#" id="login-link">Увійти</a></li>
+                    <li><a href="#" id="logout-link" class="hidden">Вийти</a></li>
+                </ul>
+                <button id="burger-menu" class="burger-menu">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Login Form -->
+            <div id="login-section" class="section">
+                <h2>Вхід в систему</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">Логін:</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Пароль:</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit">Увійти</button>
+                </form>
+                <p class="error-message" id="login-error"></p>
+            </div>
+
+            <!-- User Dashboard -->
+            <div id="user-dashboard" class="section hidden">
+                <h2>Мій кабінет</h2>
+                <div id="user-info">
+                    <h3>Вітаємо, <span id="user-name"></span>!</h3>
+                    <p>Ваша роль: <span id="user-role"></span></p>
+                </div>
+                <div id="courses-list">
+                    <h3>Доступні курси</h3>
+                    <div id="courses-container"></div>
+                </div>
+            </div>
+
+            <!-- Admin Access -->
+            <div id="admin-access" class="section hidden">
+                <h2>Адмін-зона</h2>
+                <p>Для повного доступу до адмін-панелі перейдіть на <a href="admin.html" target="_blank">окрему сторінку</a></p>
+                <div id="admin-summary">
+                    <h3>Статистика</h3>
+                    <p>Кількість користувачів: <span id="users-count"></span></p>
+                    <p>Кількість курсів: <span id="courses-count"></span></p>
+                </div>
+            </div>
+
+            <!-- Home Content -->
+            <div id="home-section" class="section">
+                <h2>Ласкаво просимо!</h2>
+                <p>Це освітня платформа з системою ролей та MVC архітектурою.</p>
+                <p>Увійдіть в систему для доступу до додаткових функцій.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Освітня платформа</p>
+            <div id="role-switcher">
+                <label for="role-select">Тестування ролей:</label>
+                <select id="role-select">
+                    <option value="guest">Гість</option>
+                    <option value="user">Користувач</option>
+                    <option value="admin">Адмін</option>
+                </select>
+            </div>
+        </div>
+    </footer>
+
+    <script src="model.js"></script>
+    <script src="view.js"></script>
+    <script src="controller.js"></script>
+</body>
+</html>
